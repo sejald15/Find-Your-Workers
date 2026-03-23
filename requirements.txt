@@ -1,0 +1,7 @@
+faker
+
+SpeechRecognition
+gTTS
+sentence-transformers
+numpy
+scikit-learn

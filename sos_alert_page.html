@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}SOS Alert{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 text-danger"><i class="fas fa-exclamation-triangle"></i> Emergency SOS</h1>
+            <p class="lead">If you are in danger, your location has been shared with emergency contacts and administrators.</p>
+            <p class="mb-4">Please use your phone to call for immediate help if needed.</p>
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary btn-lg">Return to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

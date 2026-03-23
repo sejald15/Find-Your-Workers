@@ -1,0 +1,90 @@
+% ============================================================
+% Find My Worker - System Architecture (Journal / Overleaf)
+% Paste this into your main .tex file or include it
+% ============================================================
+
+\section{System Architecture}
+
+Figure~\ref{fig:architecture} illustrates the high-level system architecture of the Find My Worker service portal. The system follows a three-tier architecture comprising the presentation layer, application layer, and data layer.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.2cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=2.2cm, minimum height=0.6cm, align=center, font=\small},
+    layer/.style={rectangle, draw, dashed, rounded corners, minimum width=6.5cm, minimum height=1cm, align=center},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Presentation Layer
+\node[layer, fill=blue!10, minimum height=1.4cm] (pres) {};
+\node[above=0.1cm of pres.north, font=\bfseries\small] {Presentation Layer};
+\node[box, fill=blue!20] (browser) [below=0.3cm of pres.north] {Web Browser};
+\node[box, fill=blue!20, right=0.4cm of browser] (voice) {Voice Widget};
+\node[box, fill=blue!20, right=0.4cm of voice] (chatbot) {Chatbot};
+
+% Application Layer
+\node[layer, fill=green!10, minimum height=2.2cm, below=1.2cm of pres] (app) {};
+\node[above=0.1cm of app.north, font=\bfseries\small] {Application Layer (Flask)};
+\node[box, fill=green!20] (flask) [below=0.3cm of app.north] {Flask Web Server};
+\node[box, fill=green!20, right=0.3cm of flask] (voice_nlp) {Voice / NLP};
+\node[box, fill=green!20, right=0.3cm of voice_nlp] (semantic) {Semantic Search};
+\node[box, fill=green!20, below=0.5cm of flask] (business) {Business Logic};
+
+% Data Layer
+\node[layer, fill=orange!10, minimum height=0.9cm, below=1.4cm of app] (data) {};
+\node[above=0.1cm of data.north, font=\bfseries\small] {Data Layer};
+\node[box, fill=orange!20] (db) [below=0.2cm of data.north] {SQLite Database};
+
+% External
+\node[box, fill=gray!15, right=2.5cm of voice, font=\scriptsize] (stt) {Web Speech API\\ (Speech-to-Text)};
+\node[box, fill=gray!15, right=2.5cm of semantic, font=\scriptsize] (tts) {gTTS\\ (Text-to-Speech)};
+
+% Arrows
+\draw[arrow] (browser) -- (flask);
+\draw[arrow] (voice) -- (stt);
+\draw[arrow] (voice) -- (flask);
+\draw[arrow] (chatbot) -- (flask);
+\draw[arrow] (flask) -- (voice_nlp);
+\draw[arrow] (flask) -- (semantic);
+\draw[arrow] (flask) -- (business);
+\draw[arrow] (business) -- (db);
+\draw[arrow] (voice_nlp) -- (tts);
+
+\end{tikzpicture}
+\caption{System architecture of the Find My Worker portal}
+\label{fig:architecture}
+\end{figure}
+
+The \textbf{presentation layer} consists of a web browser interface with HTML/CSS/JavaScript, a voice assistant widget that captures user speech via the Web Speech API, and a chatbot for text-based queries. The \textbf{application layer} is implemented using the Flask framework and includes modules for voice command processing with NLP-based intent classification, semantic search for worker discovery, and core business logic for bookings, pricing, and user management. The \textbf{data layer} uses SQLite for persistent storage of users, workers, service requests, and related entities. External services such as gTTS provide text-to-speech for the voice assistant.
+
+% Add to preamble: \usepackage{tikz}
+% TikZ libraries if needed: \usetikzlibrary{positioning, arrows.meta, calc}
+
+% ============================================================
+% ALTERNATIVE: Simpler workflow diagram (user journey)
+% ============================================================
+
+\section{Workflow}
+
+Figure~\ref{fig:workflow} shows the main user workflow for service booking.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.6cm,
+    box/.style={rectangle, draw, rounded corners, minimum width=1.8cm, minimum height=0.5cm, align=center, font=\scriptsize},
+    arrow/.style={->, >=stealth}
+]
+\node[box] (1) {Login/Register};
+\node[box, right=of 1] (2) {Browse Services};
+\node[box, right=of 2] (3) {Select Worker};
+\node[box, right=of 3] (4) {Book Service};
+\node[box, right=of 4] (5) {Track Request};
+\node[box, right=of 5] (6) {Complete};
+
+\draw[arrow] (1) -- (2) -- (3) -- (4) -- (5) -- (6);
+\end{tikzpicture}
+\caption{Service booking workflow}
+\label{fig:workflow}
+\end{figure}

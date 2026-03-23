@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Find Your Worker{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+        .badge-verified { background: #10b981; color: white; }
+        .badge-eco { background: #34d399; color: white; }
+        .badge-vaccinated { background: #3b82f6; color: white; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-gradient-to-r from-blue-600 to-blue-700 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <i class="fas fa-tools text-white text-2xl mr-3"></i>
+                    <h1 class="text-white text-xl font-bold">Find Your Worker</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if session.user_id %}
+                        <span class="text-white flex items-center">
+                            <i class="fas fa-user-circle mr-2"></i>{{ session.user_name }}
+                        </span>
+                        {% if session.user_type == 'user' %}
+                        <span class="text-yellow-300 flex items-center">
+                            <i class="fas fa-star mr-1"></i>{{ session.loyalty_points }} pts
+                        </span>
+                        <a href="{{ url_for('nearby_workers_page') }}" 
+                           class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+                            <i class="fas fa-map-marker-alt mr-1"></i>Find Nearby
+                        </a>
+                        {% endif %}
+                        {% if session.user_type == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600">
+                            <i class="fas fa-cog mr-1"></i>Admin
+                        </a>
+                        <a href="{{ url_for('add_worker') }}" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+                            <i class="fas fa-plus mr-1"></i>Add Worker
+                        </a>
+                        {% endif %}
+                        <a href="{{ url_for('logout') }}" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+                            <i class="fas fa-sign-out-alt mr-1"></i>Logout
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-white hover:text-blue-200">Login</a>
+                        <a href="{{ url_for('register') }}" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-6 px-4">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 px-4 py-3 rounded mb-4 flex items-center">
+                        <i class="fas fa-check-circle mr-2"></i>{{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-bold mb-4">About Us</h3>
+                    <p class="text-gray-400 text-sm">Connecting skilled professionals with customers who need quality services.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Services</h3>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li>Home Services</li>
+                        <li>Professional Workers</li>
+                        <li>24/7 Support</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Contact</h3>
+                    <p class="text-gray-400 text-sm">Email: support@findmyworker.com</p>
+                    <p class="text-gray-400 text-sm">Phone: 1800-123-4567</p>
+                </div>
+                <div>
+                    <h3 class="font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <i class="fab fa-facebook text-2xl cursor-pointer hover:text-blue-500"></i>
+                        <i class="fab fa-twitter text-2xl cursor-pointer hover:text-blue-400"></i>
+                        <i class="fab fa-instagram text-2xl cursor-pointer hover:text-pink-500"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-8 pt-8 border-t border-gray-700">
+                <p class="text-gray-400">&copy; 2025 Find My Worker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    {% include 'voice_widget.html' %}
+</body>
+</html>
